@@ -1,0 +1,21 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: myweb
+  namespace: prodns
+spec:
+  containers:
+    - name: myweb-container
+      image: nginx:1.14
+      ports:
+        - containerPort: 80
+      resources:
+        requests:
+          cpu: 200m
+          memory: 500Mi
+        limits:
+          cpu: 1000m
+          memory: 1Gi
+      env:
+        - name: DB
+          value: mydb
